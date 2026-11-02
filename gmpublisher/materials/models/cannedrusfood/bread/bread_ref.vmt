@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/cannedRUSFOOD/bread/textures/bread_ref_complete"
+	"$bumpmap" "models/cannedRUSFOOD/bread/textures/bread_ref_complete_n"
+}

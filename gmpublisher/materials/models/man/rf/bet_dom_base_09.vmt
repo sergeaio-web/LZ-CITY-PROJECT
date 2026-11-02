@@ -1,0 +1,6 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "MAN/RF/bet_dom_base_09"
+	"$surfaceprop" "concrete"
+	"$bumpmap" "MAN/RF/bet_dom_base_09_normal"
+}

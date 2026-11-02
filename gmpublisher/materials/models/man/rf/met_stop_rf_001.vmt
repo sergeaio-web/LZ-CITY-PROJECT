@@ -1,0 +1,6 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "man/rf/met_stop_rf_001"
+	"$surfaceprop" "metal"
+	"$bumpmap" "MAN/RF/met_stop_rf_001_normal"
+}

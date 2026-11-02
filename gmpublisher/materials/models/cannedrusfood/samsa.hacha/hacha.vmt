@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/cannedRUSFOOD/samsa.hacha/res/hacha"
+	"$basetexture" "models/cannedRUSFOOD/samsa.hacha/res/hacha_n"
+}

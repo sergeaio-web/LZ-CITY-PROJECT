@@ -1,0 +1,5 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "Models/said/veh_molokovoz"
+	"$surfaceprop" "metal"
+}

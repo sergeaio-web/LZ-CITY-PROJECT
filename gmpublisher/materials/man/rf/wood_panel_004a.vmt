@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/rf/wood_panel_004a"
+	"$surfaceprop" "wood"
+	"$bumpmap" "MAN/RF/wood_panel_004a_normal"
+}

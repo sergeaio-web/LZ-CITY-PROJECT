@@ -1,0 +1,10 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "MAN/bbicotka/cstrike_CJ2B53"
+	"$surfaceprop" "wood"
+
+	"$detail" "MAN/detail/old/dt_wood1"
+	"$detailscale" "4"
+	"$detailblendfactor" ".95"
+	"$detailblendmode" "0"
+}

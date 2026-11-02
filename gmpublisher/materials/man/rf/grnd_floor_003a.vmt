@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "MAN/RF/grnd_floor_003a"
+	"$surfaceprop" "Quicksand"
+	"$bumpmap" "MAN/RF/grnd_floor_003a_normal"
+}

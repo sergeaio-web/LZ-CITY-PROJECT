@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+   "$basetexture" "snow_scene\snow_prozr"
+   "$decal" 1
+	"$translucent" "1" 
+   "$decalscale" 0.2
+}

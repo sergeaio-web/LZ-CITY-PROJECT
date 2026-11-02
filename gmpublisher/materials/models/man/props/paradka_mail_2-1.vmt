@@ -1,0 +1,5 @@
+"vertexlitgeneric"
+{
+	"$basetexture" "man/petergof/paradka_mail_2-1"
+	"$surfaceprop" "metal"
+}

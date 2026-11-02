@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/rf/bet_dom_base_05"
+	"$surfaceprop" "concrete"
+	"$bumpmap" "MAN/RF/bet_dom_base_05_normal"
+}

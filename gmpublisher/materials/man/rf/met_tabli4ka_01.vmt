@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/rf/met_tabli4ka_01"
+	"$surfaceprop" "metal"
+	"$bumpmap" "MAN/RF/met_tabli4ka_01_normal"
+}

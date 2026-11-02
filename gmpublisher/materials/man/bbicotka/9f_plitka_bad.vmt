@@ -1,0 +1,10 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "MAN/bbicotka/9f_plitka_bad"
+	"$surfaceprop" "concrete"
+
+	"$detail" "MAN/detail/old/dt_plaster2"
+	"$detailscale" "4"
+	"$detailblendfactor" ".95"
+	"$detailblendmode" "0"
+}

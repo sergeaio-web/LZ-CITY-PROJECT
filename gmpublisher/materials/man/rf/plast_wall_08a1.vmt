@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/rf/plast_wall_08a1"
+	"$surfaceprop" "plaster"
+	"$bumpmap" "MAN/RF/plast_wall_08a1_normal"
+}

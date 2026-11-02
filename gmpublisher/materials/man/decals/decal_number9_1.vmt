@@ -1,0 +1,7 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/decals/decal_number9_1"
+	"$translucent" "1"
+	"$decal" "1"
+	"$decalscale" "0.25"
+}

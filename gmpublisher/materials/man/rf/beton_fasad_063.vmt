@@ -1,0 +1,11 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/rf/beton_fasad_063"
+	"$surfaceprop" "concrete"
+	"$envmap" "env_cubemap"
+	"$envmapmask" "MAN/RF/beton_fasad_063_mask"
+	"$envmapcontrast" 1
+	"$envmapsaturation" 1
+	"$envmaptint" "[ .75 .75 .75]"
+	"%keywords" "RF"
+}

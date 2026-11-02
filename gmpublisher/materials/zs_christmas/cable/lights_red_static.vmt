@@ -1,0 +1,8 @@
+"sprite"
+{
+	"$basetexture" "zs_christmas/cable/lights_red"
+	"$vertexcolor"		1
+	"$nocull"			1
+	"$MinLight"			10
+	"$MaxLight"			10
+}

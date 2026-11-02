@@ -1,0 +1,11 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "MAN/rf/tile_budkatr_02"
+	"$surfaceprop" "tile"
+	"$bumpmap" "MAN/RF/tile_budkatr_02_normal"
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.15 0.15 0.15]"
+	$fresnelreflection 0.2
+}

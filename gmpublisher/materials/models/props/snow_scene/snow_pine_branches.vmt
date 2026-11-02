@@ -1,0 +1,8 @@
+"VertexLitGeneric"
+{
+
+	"$basetexture" "models/props/snow_scene/snow_pine_branches"
+	"$alphatest" 1
+	"$model" 1
+	"$nocull" 1
+}

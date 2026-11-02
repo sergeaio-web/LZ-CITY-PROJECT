@@ -1,0 +1,14 @@
+"UnlitGeneric"
+{
+"$baseTexture" "MAN/bbicotka/noviugodvideo"
+"Proxies"
+{
+"AnimatedTexture"
+{
+"animatedTextureVar" "$basetexture"
+"animatedTextureFrameNumVar" "$frame"
+"animatedTextureFrameRate" "2"
+}
+}
+} 
+

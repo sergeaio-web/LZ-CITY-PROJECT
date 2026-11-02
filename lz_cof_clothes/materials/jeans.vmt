@@ -1,0 +1,6 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/zcity/clothes/cry_of_fear/jeans"
+    "$model" "1"
+    "$halflambert" "1"
+}

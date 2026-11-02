@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/rf/met_trashbox_02"
+	"$surfaceprop" "metal"
+	"$bumpmap" "MAN/RF/met_trashbox_02_normal"
+}

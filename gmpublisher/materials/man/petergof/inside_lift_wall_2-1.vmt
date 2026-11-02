@@ -1,0 +1,6 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/PETERGOF/inside_lift_wall_2-1"
+	"$translucent" 1
+	"$surfaceprop" "wood"
+}

@@ -1,0 +1,9 @@
+LightmappedGeneric
+{
+	"$basetexture"	"school_decals\offrestmens_noenv"
+	"$translucent" "1"
+	"$decal" "1"
+	"$decalscale" "0.250"
+	"$envmapmask" "decals\offrestmens_ref_noenv"
+	"$surfaceprop" "plastic"
+}

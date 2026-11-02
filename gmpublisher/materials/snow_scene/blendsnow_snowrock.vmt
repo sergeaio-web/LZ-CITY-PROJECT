@@ -1,0 +1,11 @@
+"WorldVertexTransition"
+{
+	// Original shader: BaseTimesLightmap
+	"$basetexture" "snow_scene\snow_rock"
+	"$basetexture2" "snow_scene\new_snow"
+	"$bumpmap" "snow_scene/snow_rock_normal"
+	"$bumpmap2" "snow_scene/snow_normal"
+	//"$detail" "detail\dt_stone3"
+	"$detailscale" "4"
+	"$surfaceprop" "snow"
+}

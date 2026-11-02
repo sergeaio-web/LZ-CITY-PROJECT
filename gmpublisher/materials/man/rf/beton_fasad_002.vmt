@@ -1,0 +1,11 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "man/rf/beton_fasad_002"
+	"$surfaceprop" "concrete"
+	"$bumpmap" "MAN/RF/beton_fasad_002_normal"
+
+	$envmap "env_cubemap"
+	$normalmapalphaenvmapmask 1
+	$envmaptint "[0.15 0.15 0.15]"
+	$fresnelreflection 0.2
+}

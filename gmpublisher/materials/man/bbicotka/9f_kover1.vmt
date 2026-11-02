@@ -1,0 +1,9 @@
+"LightmappedGeneric"
+{
+	"$baseTexture" "MAN/bbicotka/9f_kover1"
+
+	"$detail" "MAN/detail/old/dt_fabric1"
+	"$detailscale" "16"
+	"$detailblendfactor" ".95"
+	"$detailblendmode" "0"
+}

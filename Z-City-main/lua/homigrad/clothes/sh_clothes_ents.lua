@@ -4,6 +4,108 @@ ZC_CLOTHES_SLOT_BOOTS = 2
 ZC_CLOTHES_SLOT_BACKPACK = 3
 -- if you really want this NOW https://steamcommunity.com/sharedfiles/filedetails/?id=3670069780
 local clothes = {
+
+-- Cry of Fear — Simon clothing registration for Z-City
+-- Insert these entries INSIDE the existing `local clothes = { ... }`
+-- table in lua/homigrad/clothes/sh_clothes_ents.lua.
+--
+-- IMPORTANT:
+-- 1) First compile hoodie.qc, jeans.qc, shoes.qc and bag.qc in Crowbar.
+-- 2) The resulting .mdl/.vvd/.vtx files must exist under:
+--    Z-City-main/models/zcity/clothes/cry_of_fear/
+-- 3) The matching .vmt/.vtf files must exist under:
+--    Z-City-main/materials/models/zcity/clothes/cry_of_fear/
+-- 4) Female fit is NOT verified. These entries temporarily point at the
+--    same models, so test on the male player model first.
+
+    cry_of_fear_simon_hoodie = {
+        PrintName = "Cry of Fear — Simon: Grey Hoodie",
+        Model = "models/props_junk/cardboard_box003a.mdl",
+        SlotOccupation = {
+            [ZC_CLOTHES_SLOT_TORSO] = true
+        },
+        Male = {
+            Model = "models/zcity/clothes/cry_of_fear/hoodie.mdl",
+            HideSubMaterails = {"models/humans/male/group01/players_sheet"},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        FeMale = {
+            Model = "models/zcity/clothes/cry_of_fear/hoodie.mdl",
+            HideSubMaterails = {"models/humans/female/group01/players_sheet"},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        WarmSave = 0.15
+    },
+
+    cry_of_fear_simon_jeans = {
+        PrintName = "Cry of Fear — Simon: Jeans",
+        Model = "models/props_junk/cardboard_box003a.mdl",
+        SlotOccupation = {
+            [ZC_CLOTHES_SLOT_PANTS] = true
+        },
+        Male = {
+            Model = "models/zcity/clothes/cry_of_fear/jeans.mdl",
+            HideSubMaterails = {"distac/gloves/pants", "distac/gloves/cross"},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        FeMale = {
+            Model = "models/zcity/clothes/cry_of_fear/jeans.mdl",
+            HideSubMaterails = {"distac/gloves/pants", "distac/gloves/cross"},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        WarmSave = 0.05
+    },
+
+    cry_of_fear_simon_shoes = {
+        PrintName = "Cry of Fear — Simon: Shoes",
+        Model = "models/props_junk/cardboard_box003a.mdl",
+        SlotOccupation = {
+            [ZC_CLOTHES_SLOT_BOOTS] = true
+        },
+        Male = {
+            Model = "models/zcity/clothes/cry_of_fear/shoes.mdl",
+            HideSubMaterails = {"distac/gloves/cross"},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        FeMale = {
+            Model = "models/zcity/clothes/cry_of_fear/shoes.mdl",
+            HideSubMaterails = {"distac/gloves/cross"},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        WarmSave = 0
+    },
+
+    cry_of_fear_simon_bag = {
+        PrintName = "Cry of Fear — Simon: Bag",
+        Model = "models/props_junk/cardboard_box003a.mdl",
+        SlotOccupation = {
+            [ZC_CLOTHES_SLOT_BACKPACK] = true
+        },
+        Male = {
+            Model = "models/zcity/clothes/cry_of_fear/bag.mdl",
+            HideSubMaterails = {},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        FeMale = {
+            Model = "models/zcity/clothes/cry_of_fear/bag.mdl",
+            HideSubMaterails = {},
+            Skin = 0,
+            Bodygroups = "0000000000000"
+        },
+        WarmSave = 0
+    },
+
+-- Gloves are intentionally NOT registered: the existing base clothing registry
+-- has no gloves slot. Do not add them until the slot/equipment system is updated.
+
+
     wintercoat1 = {
         PrintName = "Winter Coat 1",
         Model = "models/props_junk/cardboard_box003a.mdl",

@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/cannedRUSFOOD/sasiski/textures/sasiska"
+	"$bumpmap" "models/cannedRUSFOOD/sasiski/textures/sasiska_n"
+}

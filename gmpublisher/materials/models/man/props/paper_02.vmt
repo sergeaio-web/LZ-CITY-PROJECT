@@ -1,0 +1,5 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "models/MAN/props/paper_02"
+	"$surfaceprop" "paper"
+}

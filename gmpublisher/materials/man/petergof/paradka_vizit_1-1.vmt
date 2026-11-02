@@ -1,0 +1,6 @@
+"LightMappedGeneric"
+{
+	"$baseTexture" "MAN/PETERGOF/paradka_vizit_1-1"
+	"$surfaceprop" "metal"
+	"$bumpmap" "MAN/PETERGOF/paradka_vizit_1-1_normal"
+}

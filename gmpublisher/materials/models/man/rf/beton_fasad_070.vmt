@@ -1,0 +1,5 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "MAN/RF/beton_fasad_070"
+	"$surfaceprop" "concrete"
+}

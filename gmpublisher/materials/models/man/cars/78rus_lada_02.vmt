@@ -1,0 +1,11 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "models/MAN/cars/78rus_lada_02"
+	"$envmap" "env_cubemap"
+	"%keywords" "PETERGOF"
+	"$envmapmask" "models/MAN/cars/78rus_lada_01_mask"
+	"$translucent" 1
+	"$envmapcontrast" 1
+	"$envmapsaturation" 1
+	"$envmaptint" "[ .7 .7 .7]"
+}

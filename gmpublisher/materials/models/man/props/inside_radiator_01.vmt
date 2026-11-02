@@ -1,0 +1,5 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "models/MAN/props/inside_radiator_01"
+	"$bumpmap" "models/MAN/props/inside_radiator_01_normal"
+}

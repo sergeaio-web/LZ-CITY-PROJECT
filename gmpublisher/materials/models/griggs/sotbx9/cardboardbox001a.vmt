@@ -1,0 +1,6 @@
+"vertexlitgeneric"
+{
+	// original shader: basetimeslightmap
+	"$basetexture" "props/cardboardbox001a"
+	"$surfaceprop" "cardboard"
+}

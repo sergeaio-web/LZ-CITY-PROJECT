@@ -1,0 +1,6 @@
+"LightMappedGeneric"
+{
+	"$baseTexture" "MAN/PETERGOF/outside_brick_red_1-1"
+	"$surfaceprop" "brick"
+	"$bumpmap" "MAN/PETERGOF/outside_brick_red_1-1_normal"
+}
