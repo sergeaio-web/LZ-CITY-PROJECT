@@ -90,148 +90,148 @@ surface.CreateFont("ZCity_setiings_category", {
 })
 
 hg.settings:AddOpt(
-    "Gameplay",
+    "Геймплей",
     "hg_old_notificate",
-    "Old Notifications"
+    "Старые уведомления"
 )
 
 hg.settings:AddOpt(
-    "Gameplay",
+    "Геймплей",
     "hg_cheats",
-    "Enable Cheats"
+    "Включить читы"
 )
 
 hg.settings:AddOpt(
-    "Gameplay",
+    "Геймплей",
     "hg_showthoughts",
-    "Show thoughts"
+    "Показывать мысли персонажа"
 )
 
 hg.settings:AddOpt(
-    "Gameplay",
+    "Геймплей",
     "hg_hints",
-    "Show hints"
+    "Показывать подсказки"
 )
 
 hg.settings:AddOpt(
-    "Gameplay",
+    "Геймплей",
     "hg_gary",
-    "Center weapon in fake"
+    "Оружие по центру в фейке"
 )
 
 hg.settings:AddOpt(
-    "Gameplay",
+    "Геймплей",
     "hg_deathfadeout",
-    "Death fade out"
+    "Затемнение при смерти"
 )
 
 if not game.IsDedicated() then
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_toughnpcs",
-        "Tough npcs"
+        "Крепкие NPC"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_thirdperson",
-        "Thirdperson (WIP)"
+        "Вид от третьего лица (в разработке)"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_legacycam",
-        "Legacy camera"
+        "Старая камера"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_ragdollcombat",
-        "Ragdoll combat mode"
+        "Режим боя в рэгдолле"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_movement_stamina_debuff",
-        "Movement stamina debuff"
+        "Штраф выносливости при движении"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_furcity",
         "Furcity"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_appearance_access_for_all",
-        "Appearance full access for all",
+        "Полный доступ к внешности для всех",
         nil,
         nil,
         "bool"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_healanims",
-        "Heal & food animations"
+        "Анимации лечения и еды"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_aimtoshoot",
-        "Toggle DarkRP-like shooting system: 0 - disabled; 1 - hipfire only; 2 - aiming only",
+        "Стрельба как в DarkRP: 0 — выкл; 1 — только от бедра; 2 — только с прицеливанием",
         nil,
         nil,
         "int"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_slings",
-        "Sling system"
+        "Система ремней"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_allow_gopro",
-        "Allow GoPro-like first-person camera"
+        "Разрешить камеру GoPro от первого лица"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_allow_gopro_pos",
-        "Allow editing GoPro camera position"
+        "Разрешить менять положение камеры GoPro"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_giveammomul",
-        "Multiply given ammo for weapon spawned from spawnmenu"
+        "Множитель патронов у оружия из спавнменю"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_ixanims",
-        "Toggle Helix-like animations on NPC models for players. Experimental"
+        "Анимации Helix для моделей NPC у игроков (экспериментально)"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_coolhands",
-        "Give cool hands instead of default hands on spawn"
+        "Крутые руки вместо стандартных при появлении"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "hg_loadcontent",
-        "Toggle loading content to clients using resource.AddWorkshop"
+        "Загрузка контента клиентам через resource.AddWorkshop (нужен перезапуск сервера)"
     )
 
     hg.settings:AddOpt(
-        "Server-side settings",
+        "Серверные настройки",
         "homicide_traitoramount",
-        "Homicide: Traitor Amount",
+        "Homicide: количество убийц",
         nil,
         nil,
         "int"
@@ -239,209 +239,219 @@ if not game.IsDedicated() then
 end
 
 hg.settings:AddOpt(
-    "Debug",
+    "Отладка",
     "hg_show_hitposmuzzle",
-    "Show weapon hitpos"
+    "Показывать точку попадания оружия"
 )
 
 hg.settings:AddOpt(
-    "Debug",
+    "Отладка",
     "hg_setzoompos",
-    "Edit weapon zoompos, check console for results"
+    "Настройка позиции прицела (результат в консоли)"
 )
 
 hg.settings:AddOpt(
-    "Debug",
+    "Отладка",
     "hg_show_hitbox",
-    "Show hitboxes"
+    "Показывать хитбоксы"
 )
 
 hg.settings:AddOpt(
-    "Optimization",
+    "Оптимизация",
     "hg_potatopc",
-    "Potato PC Mode"
+    "Режим слабого ПК"
 )
 
 hg.settings:AddOpt(
-    "Optimization",
+    "Оптимизация",
     "hg_anims_draw_distance",
-    "Animations Draw Distance",
+    "Дистанция отрисовки анимаций",
     true,
     nil,
     "int"
 )
 
 hg.settings:AddOpt(
-    "Optimization",
+    "Оптимизация",
     "hg_anim_fps",
-    "Animations FPS",
+    "FPS анимаций",
     nil,
     nil,
     "int"
 )
 
 hg.settings:AddOpt(
-    "Optimization",
+    "Оптимизация",
     "hg_attachment_draw_distance",
-    "Attachment Draw Distance",
+    "Дистанция отрисовки обвесов",
     true,
     nil,
     "int"
 )
 
 hg.settings:AddOpt(
-    "Optimization",
+    "Оптимизация",
     "hg_maxsmoketrails",
-    "Maximum Smoke Trails",
+    "Максимум дымовых следов",
     nil,
     nil,
     "int"
 )
 
 hg.settings:AddOpt(
-    "Optimization",
+    "Оптимизация",
     "hg_tpik_distance",
-    "TPIK Render Distance",
+    "Дистанция отрисовки TPIK",
     true,
     nil,
     "int"
 )
 
 hg.settings:AddOpt(
-    "Blood",
+    "Кровь",
     "hg_blood_draw_distance",
-    "Blood Draw Distance"
+    "Дистанция отрисовки крови"
 )
 
 hg.settings:AddOpt(
-    "Blood",
+    "Кровь",
     "hg_blood_fps",
-    "Blood FPS"
+    "FPS крови"
 )
 
 hg.settings:AddOpt(
-    "Blood",
+    "Кровь",
     "hg_blood_sprites",
-    "Blood Sprites (DISABLED FOR EVERYONE)"
+    "Спрайты крови (отключены для всех)"
 )
 
 hg.settings:AddOpt(
-    "Blood",
+    "Кровь",
     "hg_old_blood",
-    "Old blood"
+    "Старая кровь"
 )
 
 hg.settings:AddOpt(
-    "UI",
+    "Интерфейс",
     "hg_font",
-    "Set Custom Font",
+    "Свой шрифт интерфейса",
     false,
     true
 )
 
 hg.settings:AddOpt(
-    "Weapons",
+    "Оружие",
     "hg_weaponshotblur_enable",
-    "Shooting Blur"
+    "Размытие при стрельбе"
 )
 
 hg.settings:AddOpt(
-    "Weapons",
+    "Оружие",
     "hg_dynamic_mags",
-    "Dynamic Ammo Inspect"
+    "Динамический показ патронов"
 )
 
 hg.settings:AddOpt(
-    "Weapons",
+    "Оружие",
     "hg_zoomsensitivity",
-    "Scope sensitivity"
+    "Чувствительность в прицеле"
 )
 
 hg.settings:AddOpt(
-    "Weapons",
+    "Оружие",
     "hg_highpitchgunfire",
-    "Toggle high pitched gunfire sounds inside buildings"
+    "Высокие звуки выстрелов в помещениях"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_firstperson_death",
-    "First-Person Death"
+    "Смерть от первого лица"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_fov",
-    "Field Of View"
+    "Угол обзора (FOV)"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_newspectate",
-    "Smooth Spectator Camera"
+    "Плавная камера наблюдателя"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_cshs_fake",
-    "C'sHS Ragdoll Camera"
+    "Камера рэгдолла C'sHS"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_gun_cam",
-    "Gun Camera (ADMIN ONLY)"
+    "Камера на оружии (в разработке, только для админов)"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_nofovzoom",
-    "Disable/Enable FOV Zoom"
+    "Зум FOV при прицеливании"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_realismcam",
-    "Realism camera (shitty)"
+    "Реалистичная камера"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_gopro",
-    "GoPro camera"
+    "Камера GoPro"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_newfakecam",
-    "New fake camera"
+    "Новая камера фейка"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_leancam_mul",
-    "Lean camera mul",
+    "Множитель наклона камеры",
     true,
     nil,
     "int"
 )
 
 hg.settings:AddOpt(
-    "View",
+    "Камера",
     "hg_gun_cam",
-    "Gun camera (WIP Admin only)"
+    "Камера на оружии (в разработке, только для админов)"
 )
 
 hg.settings:AddOpt(
-    "Sound",
+    "Звук",
     "hg_dmusic",
-    "Dynamic Music"
+    "Динамическая музыка"
 )
 
 hg.settings:AddOpt(
-    "Sound",
+    "Звук",
     "hg_quietshots",
-    "Enable/Disable Quietshoot Sounds"
+    "Тихие звуки выстрелов"
+)
+
+-- LZ-CITY: всегда выводится последней категорией
+hg.settings:AddOpt(
+    "LZ-CITY",
+    "lz_hud_style",
+    "Стиль интерфейса: ZCITY / LZCITY",
+    nil,
+    nil,
+    "switch"
 )
 
 local settingsTheme = {
@@ -516,8 +526,25 @@ local function DrawAnimatedText(
 
     local cursorX = startX
 
-    for index = 1, #text do
-        local character = text:sub(index, index)
+    -- символы разбираем по UTF-8 (иначе русские буквы превращаются в «?»)
+    local characters = {}
+
+    local okUtf8 = pcall(function()
+        for _, codepoint in utf8.codes(text) do
+            characters[#characters + 1] = utf8.char(codepoint)
+        end
+    end)
+
+    if not okUtf8 then
+        characters = {}
+
+        for byteIndex = 1, #text do
+            characters[byteIndex] = text:sub(byteIndex, byteIndex)
+        end
+    end
+
+    for index = 1, #characters do
+        local character = characters[index]
         local characterWidth = surface.GetTextSize(character)
 
         local wave = GetAnimatedWave(
@@ -999,7 +1026,7 @@ function hg.CreateButton(
     )
 
     local title = buttonData[3]
-    local helpText = convar:GetHelpText() or ""
+    local helpText = (LZ and LZ.SettingHelp and LZ.SettingHelp(convar:GetName(), convar:GetHelpText()) or convar:GetHelpText()) or ""
     local textWidth, textHeight
 
     surface.SetFont(
@@ -1052,6 +1079,53 @@ function hg.CreateButton(
             convar,
             convar:GetBool()
         )
+
+    elseif convarType == "switch" then
+        local labels = { [0] = "ZCITY", [1] = "LZCITY" }
+        local bw, bh = panel:GetWide() / 8, panel:GetTall() / 2
+
+        for i = 0, 1 do
+            local btn = vgui.Create("DButton", panel)
+            btn:SetSize(bw, bh)
+            btn:SetPos(
+                panel:GetWide() - bw * (2 - i) - panel:GetWide() / 20,
+                panel:GetTall() / 2 - bh / 2
+            )
+            btn:SetText("")
+
+            btn.Paint = function(self, w, h)
+                local active = convar:GetInt() == i
+                draw.RoundedBox(0, 0, 0, w, h, settingsTheme.input)
+
+                if active then
+                    draw.RoundedBox(0, 0, 0, w, h, settingsTheme.pinkSoft)
+                    surface.SetDrawColor(settingsTheme.pink)
+                    surface.DrawRect(0, h - 3, w, 3)
+                elseif self:IsHovered() then
+                    draw.RoundedBox(0, 0, 0, w, h, settingsTheme.panelHover)
+                end
+
+                surface.SetDrawColor(
+                    active and settingsTheme.borderBright or settingsTheme.border
+                )
+                surface.DrawOutlinedRect(0, 0, w, h)
+
+                draw.SimpleText(
+                    labels[i],
+                    "ZCity_setiings_tiny",
+                    w / 2,
+                    h / 2,
+                    active and settingsTheme.white or settingsTheme.softGrayPink,
+                    TEXT_ALIGN_CENTER,
+                    TEXT_ALIGN_CENTER
+                )
+            end
+
+            btn.DoClick = function()
+                SetConVarValue(convar, i)
+                surface.PlaySound("glide/headlights_on.wav")
+            end
+        end
 
     elseif convarType == "int" then
         local slider = vgui.Create(
@@ -1330,9 +1404,23 @@ function hg.DrawSettings(ParentPanel)
     local yOffset =
         settingsScroll:GetTall() / 100
 
-    for categoryName, categoryTable in pairs(
-        hg.settings.tbl
-    ) do
+    local categoryNames = {}
+
+    for categoryName in pairs(hg.settings.tbl) do
+        if categoryName ~= "LZ-CITY" then
+            categoryNames[#categoryNames + 1] = categoryName
+        end
+    end
+
+    table.sort(categoryNames)
+
+    if hg.settings.tbl["LZ-CITY"] then
+        categoryNames[#categoryNames + 1] = "LZ-CITY"
+    end
+
+    for _, categoryName in ipairs(categoryNames) do
+        local categoryTable = hg.settings.tbl[categoryName]
+
         local category = hg.CreateCategory(
             categoryName,
             settingsScroll,

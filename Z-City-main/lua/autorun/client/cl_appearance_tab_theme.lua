@@ -336,6 +336,9 @@ local function StyleAppearanceChildren(parent)
 end
 
 local function StyleAppearanceMenu()
+    -- в стиле ZCITY тему LZ не применяем (переключатель в настройках LZ-CITY)
+    if LZ and LZ.GetHUDStyle and LZ.GetHUDStyle() == 0 then return false end
+
     if not IsValid(zpan) then return false end
 
     local appearanceMenu = zpan

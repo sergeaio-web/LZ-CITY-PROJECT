@@ -1,0 +1,13 @@
+LZ-CITY — резервная копия с лепестками роз (ESC-меню)
+Дата: 2026-11-15
+
+Что добавлено к проекту LZ-CITY-PROJECT-main:
+  1) lua/autorun/client/cl_lz_petals.lua
+       Лепестки #C88E9B: летят со всех сторон, клик — улетает вниз, зажать и тянуть — толкает остальные,
+       Ctrl + клик — торнадо вокруг выбранного лепестка. Размер 16-34 px, появляются за ~1.5 сек.
+       Квары: lz_petals_enabled (1/0), lz_petals_count (10..150). Тест: lz_petals_test
+  2) lua/initpost/menu-n-derma/derma/cl_menu_panel.lua
+       В конец PANEL:Init добавлен вызов LZPetals.Attach(self) (в pcall).
+
+Остальные файлы проекта не менялись.
+Переключатель HUD ZCITY / LZCITY в эту копию НЕ входит.

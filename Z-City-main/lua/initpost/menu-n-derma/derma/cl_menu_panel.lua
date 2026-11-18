@@ -904,6 +904,14 @@ function PANEL:Init()
     if MenuMusicEnabled() then
         PlayRandomMenuTrack()
     end
+
+    -- лепестки роз (lua/autorun/client/cl_lz_petals.lua): лежат позади вкладок и плеера
+    if LZPetals and LZPetals.Attach then
+        local okPetals, errPetals = pcall(LZPetals.Attach, self)
+        if not okPetals then
+            print("[LZ] Ошибка лепестков в меню:", errPetals)
+        end
+    end
 end
 
 function PANEL:OnRemove()
