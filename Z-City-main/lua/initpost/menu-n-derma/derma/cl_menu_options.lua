@@ -332,6 +332,12 @@ hg.settings:AddOpt(
 )
 
 hg.settings:AddOpt(
+    "Кровь",
+    "lz_realistic_blood",
+    "Реалистичная кровь"
+)
+
+hg.settings:AddOpt(
     "Интерфейс",
     "hg_font",
     "Свой шрифт интерфейса",
