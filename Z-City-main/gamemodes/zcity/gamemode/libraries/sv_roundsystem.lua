@@ -292,7 +292,7 @@ function zb.GetAvailableModes()
 	for i, name in pairs(zb.GetModes()) do
 
 		local tbl = zb.modes[name]
-		if (tbl.CanLaunch and tbl:CanLaunch()) and
+		if (tbl.CanLaunch and tbl:CanLaunch()) and (not tbl.MapMode) and -- розовые (MapMode) только вручную
 		(
 			( not tbl.ForBigMaps ) or
 			( zb.GetWorldSize() > ZBATTLE_BIGMAP )
@@ -470,7 +470,8 @@ function zb.GetModesInfo()
 					name = (mode.PrintName or mode.name or name).."/"..name2,
 					description = mode.Description or "",
 					forBigMaps = mode.ForBigMaps or false,
-					canlaunch = (mode:CanLaunch() and 1 or 0)
+					canlaunch = (mode:CanLaunch() and 1 or 0),
+					mtype = zb.GetModeExtra and zb.GetModeExtra(mode).mtype or ((mode:CanLaunch()) and "green" or "red")
 				})
 			end
 		else
@@ -479,8 +480,14 @@ function zb.GetModesInfo()
 				name = mode.PrintName or mode.name or name,
 				description = mode.Description or "",
 				forBigMaps = mode.ForBigMaps or false,
-				canlaunch = (mode:CanLaunch() and 1 or 0)
+				canlaunch = (mode:CanLaunch() and 1 or 0),
+				mtype = "green"
 			})
+
+			-- зелёный / красный / розовый + данные розового режима (карта, точки R-M)
+			local row = modesInfo[#modesInfo]
+			if zb.GetModeExtra then table.Merge(row, zb.GetModeExtra(mode)) end
+			if not row.mtype then row.mtype = (row.canlaunch == 1) and "green" or "red" end
 		end
 	end
 
@@ -591,6 +598,13 @@ function zb:RoundStart()
 	zb.AddCurrentModePlayed()
 
 	CurrentRound():RoundStart()
+
+	-- розовый режим проходит ОДИН раз: сбрасываем форс, чтобы он не повторялся
+	if mode.MapMode and forcemode ~= "random" and (forcemode == round or forcemode == mode.name) then
+		forcemode = "random"
+		forcemodeconvar:SetString("random")
+		if zb.SyncForceModeToAdmins then zb.SyncForceModeToAdmins() end
+	end
 
 	local nextMode
 

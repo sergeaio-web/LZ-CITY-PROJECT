@@ -23,6 +23,9 @@ if CLIENT then
     local COL_TEXT      = Color(235, 235, 235, 235)
     local COL_TEXT_DIM  = Color(140, 140, 140, 220)
     local COL_TOGGLE_BG = Color(28, 28, 28, 255)
+    local COL_PINK      = Color(200, 142, 155, 255) -- розовый LZ-City: режимы, меняющие карту
+    local COL_PINK_H    = Color(222, 166, 179, 255)
+    local COL_PINK_D    = Color(128, 84, 96, 255)
 
     local menufont = "Bahnschrift"
 
@@ -65,6 +68,28 @@ if CLIENT then
         end
         return key
     end
+    local function IsPinkMode(key)
+        for _, m in ipairs(zb.availableModes or {}) do
+            if m.key == key then return m.mtype == "pink" end
+        end
+        return false
+    end
+
+    local function CreateSectionBar(parent, text, col)
+        local bar = vgui.Create("DPanel", parent)
+        bar:SetTall(28)
+        bar:Dock(TOP)
+        bar:DockMargin(0, 4, 0, 8)
+        bar.Paint = function(self, w, h)
+            surface.SetDrawColor(COL_CATBAR)
+            surface.DrawRect(0, 0, w, h)
+            surface.SetDrawColor(col)
+            surface.DrawRect(0, h - 2, w, 2)
+            draw.SimpleText(text, "ZB_QM_Category", 12, h / 2 - 1, col, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+        end
+        return bar
+    end
+
     local function ForceActive()
         return zb.forcemode and zb.forcemode ~= "random" and zb.forcemode ~= ""
     end
@@ -198,23 +223,37 @@ if CLIENT then
         row:SetTall(54)
         row:Dock(TOP)
         row:DockMargin(0, 0, 0, 8)
-        local statusText, statusCol
-            if mode.canlaunch == 1 then
-                statusText, statusCol = "Ready to launch", COL_GREEN_H
-            elseif mode.canlaunch == 0 then
-                statusText, statusCol = "Cannot launch (no points / blocked)", COL_ACCENT_H
+        -- тип режима: green = работает, red = может быть сломан на карте, pink = меняет карту
+        local mtype = mode.mtype or ((mode.canlaunch == 1) and "green" or "red")
+        local statusCol, subText, subCol = COL_GREEN_H, nil, nil
+        if mtype == "pink" then
+            statusCol = COL_PINK
+            if mode.mapexists == false then
+                subText, subCol = "Карта " .. tostring(mode.map) .. " не установлена на сервере", COL_ACCENT_H
+            elseif (mode.pts_players or 0) == 0 or (mode.pts_monster or 0) == 0 then
+                subText, subCol = string.format("→ %s · нет точек: R-M %d, R-M 1 %d", tostring(mode.map), mode.pts_players or 0, mode.pts_monster or 0), COL_ORANGE
             else
-                statusText, statusCol = mode.key, COL_TEXT_DIM
+                subText, subCol = "→ " .. tostring(mode.map) .. (mode.maphere and " (вы уже на ней)" or " · смена карты, проходит один раз"), COL_PINK_H
             end
+        elseif mtype == "red" then
+            statusCol = COL_ACCENT_H
+            subText, subCol = "Может быть сломан и не работать на этой карте", COL_ACCENT_H
+        end
         row.Paint = function(self, w, h)
             local forced = (zb.forcemode == mode.key)
             surface.SetDrawColor(self:IsHovered() and COL_ROW_HOV or COL_ROW)
             surface.DrawRect(0, 0, w, h)
-            surface.SetDrawColor(forced and COL_ORANGE or COL_ROWBAR)
+            surface.SetDrawColor(forced and COL_ORANGE or (mtype == "pink" and COL_PINK or COL_ROWBAR))
             surface.DrawRect(0, h - 3, w, 3)
+            if mtype == "pink" then
+                surface.SetDrawColor(COL_PINK)
+                surface.DrawRect(0, 0, 3, h)
+            end
             draw.RoundedBox(0, 16, h / 2 - 4, 8, 8, statusCol)
-            draw.SimpleText(mode.name, "ZB_QM_Item", 34, h / 2 - 8, COL_TEXT, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
-            --draw.SimpleText(forced and "proverka" or statusText, "ZB_QM_Small", 34, h / 2 + 11, forced and COL_ORANGE or COL_TEXT_DIM, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+            draw.SimpleText(mode.name, "ZB_QM_Item", 34, subText and (h / 2 - 8) or (h / 2), COL_TEXT, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+            if subText then
+                draw.SimpleText(subText, "ZB_QM_Small", 34, h / 2 + 11, subCol, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+            end
         end
         local toggle = CreateToggle(row,
             function() return zb.forcemode == mode.key end,
@@ -235,7 +274,7 @@ if CLIENT then
         addBtn:Dock(RIGHT)
         addBtn:DockMargin(8, 12, 0, 12)
         addBtn:SetText("+ Queue")
-        ZcityBUTT(addBtn, COL_GREEN, COL_GREEN_H)
+        if mtype == "pink" then ZcityBUTT(addBtn, COL_PINK_D, COL_PINK) else ZcityBUTT(addBtn, COL_GREEN, COL_GREEN_H) end
         addBtn.DoClick = function()
             table.insert(zb.RoundList, mode.key)
             surface.PlaySound(SND_CLICK)
@@ -426,7 +465,7 @@ if CLIENT then
                 else bg = self:IsHovered() and COL_ROW_HOV or COL_ROW end
                 surface.SetDrawColor(bg)
                 surface.DrawRect(0, 0, w, h)
-                surface.SetDrawColor(forced and COL_ORANGE or (isNext and COL_GREEN_H or COL_ROWBAR))
+                surface.SetDrawColor(forced and COL_ORANGE or (isNext and COL_GREEN_H or (IsPinkMode(modeKey) and COL_PINK or COL_ROWBAR)))
                 surface.DrawRect(0, h - 3, w, 3)
                 if forced then
                     surface.SetDrawColor(COL_ORANGE)
@@ -500,10 +539,25 @@ if CLIENT then
         function frame:RebuildModes()
             dscroll:Clear()
             local filter = (IsValid(searchBar) and searchBar:GetValue() or ""):lower()
-            for i, mode in SortedPairsByMemberValue(zb.availableModes, "canlaunch", true) do
+            local buckets = { pink = {}, green = {}, red = {} }
+            for _, mode in SortedPairsByMemberValue(zb.availableModes, "name") do
                 if not LocalPlayer():IsSuperAdmin() and not allowedModes[mode.key] then continue end
                 if filter ~= "" and not string.find(mode.name:lower(), filter, 1, true) then continue end
-                CreateAvailableRow(dscroll, mode, self)
+                local t = mode.mtype or ((mode.canlaunch == 1) and "green" or "red")
+                table.insert(buckets[t] or buckets.green, mode)
+            end
+
+            local sections = {
+                { "pink",  "РОЗОВЫЕ · меняют карту, проходят один раз", COL_PINK },
+                { "green", "ЗЕЛЁНЫЕ · работают отлично",                COL_GREEN_H },
+                { "red",   "КРАСНЫЕ · могут быть сломаны на карте",     COL_ACCENT_H },
+            }
+            for _, sec in ipairs(sections) do
+                local list = buckets[sec[1]]
+                if #list > 0 then
+                    CreateSectionBar(dscroll, sec[2], sec[3])
+                    for _, mode in ipairs(list) do CreateAvailableRow(dscroll, mode, self) end
+                end
             end
         end
 
