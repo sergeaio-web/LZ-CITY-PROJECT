@@ -99,6 +99,7 @@ hg.settings:AddOpt("Кровь","hg_blood_draw_distance", "Дистанция о
 hg.settings:AddOpt("Кровь","hg_blood_fps", "FPS крови")
 hg.settings:AddOpt("Кровь","hg_blood_sprites", "Спрайты крови (отключены для всех)")
 hg.settings:AddOpt("Кровь","hg_old_blood", "Старая кровь")
+hg.settings:AddOpt("Кровь","lz_realistic_blood", "Реалистичная кровь")
 
 hg.settings:AddOpt("Интерфейс","hg_font", "Свой шрифт интерфейса", false, true)
 
