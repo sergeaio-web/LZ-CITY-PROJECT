@@ -36,7 +36,7 @@ local FILES = {
     { lz = "homigrad/new_appearance/derma/cl_appearance_editor.lua", zc = "appearance_editor" },
 }
 
-local cv_style = CreateClientConVar("lz_hud_style", "1", true, false,
+local cv_style = CreateClientConVar("lz_hud_style", "0", true, false,
     "ZCITY — оригинальный HUD Z-City, LZCITY — наш HUD. Применяется сразу", 0, 1)
 
 local STYLE_NAME = { [0] = "HUD ZCITY", [1] = "HUD LZCITY" }
