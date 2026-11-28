@@ -1,6 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/leather/Mask"
-	"$bumpmap" "models/leather/MaskN"
-	"$nocull" 1
-}

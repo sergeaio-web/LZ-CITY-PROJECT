@@ -1,5 +1,0 @@
-VertexlitGeneric
-{
-	$basetexture models\mu_school\mat.vtf
-	$surfaceprop rubber
-}

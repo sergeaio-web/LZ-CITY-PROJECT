@@ -1,7 +1,0 @@
-// envmaptint_fix
-"LightmappedGeneric"
-{
-	"$basetexture" "school/basket"
-	"$surfaceprop" "wood"
-	"%keywords" "school"
-}

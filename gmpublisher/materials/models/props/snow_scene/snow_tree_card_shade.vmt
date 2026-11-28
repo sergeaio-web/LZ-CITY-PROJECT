@@ -1,9 +1,0 @@
-"UnlitGeneric"
-{
-
-	"$basetexture" "models/props/snow_scene/snow_tree_card_shade"
-	"$alphatest" 1
-	"$model" 1
-	"$nocull" 1
-	//$color "[54 92 116]"
-}

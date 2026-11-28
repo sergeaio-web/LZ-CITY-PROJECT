@@ -1,6 +1,0 @@
-"VertexLitGeneric"
-{
-	"$baseTexture" "MAN/rf/tile_budkatr_03"
-	"$surfaceprop" "tile"
-	"$bumpmap" "MAN/RF/tile_budkatr_03_normal"
-}

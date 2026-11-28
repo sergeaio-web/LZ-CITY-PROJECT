@@ -1,7 +1,0 @@
-"LightmappedGeneric"
-{
-	"$baseTexture" "man/rf/grnd_grass_003a"
-	"%detailtype" "gleb_grass1"
-	"$surfaceprop" "grass"
-	"$bumpmap" "MAN/RF/grnd_grass_003a_normal"
-}

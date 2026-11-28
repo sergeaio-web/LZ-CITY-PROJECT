@@ -1,8 +1,0 @@
-"LightmappedGeneric"
-{
-	"$basetexture" "snow_scene\new_snow"
-	"$bumpmap" "snow_scene/snow_normal"
-	//"$envmap" "env_cubemap"
-	//"$envmapmask" "de_survivor/de_survivor_snow_mask"
-	"$surfaceprop" "snow"
-}

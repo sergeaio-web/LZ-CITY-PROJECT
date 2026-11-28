@@ -1,9 +1,0 @@
-"LightmappedGeneric"
-{
-	"$baseTexture" "MAN/bbicotka/cstrike_FH4W124"
-
-	"$detail" "MAN/detail/old/dt_fabric2"
-	"$detailscale" "8"
-	"$detailblendfactor" ".95"
-	"$detailblendmode" "0"
-}

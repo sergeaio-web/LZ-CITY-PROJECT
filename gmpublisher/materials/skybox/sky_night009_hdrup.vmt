@@ -1,7 +1,0 @@
-"sky"
-{
-	"$baseTexture" "skybox/sky_night009up"
-	"$nofog" "1"
-	"$ignorez" "1"
-	"$hdrcompressedtexture" "skybox/sky_night009_hdrup"
-}

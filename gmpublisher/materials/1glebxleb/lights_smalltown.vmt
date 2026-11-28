@@ -1,8 +1,0 @@
-"sprite"
-{
-	"$basetexture" "1glebxleb/lights_smalltown"
-	"$vertexcolor"		1
-	"$nocull"			1
-	"$MinLight"			10
-	"$MaxLight"			10
-}

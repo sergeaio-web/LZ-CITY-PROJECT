@@ -1,9 +1,0 @@
-"LightmappedGeneric"
-{
-	"$baseTexture" "MAN/bbicotka/mus_prov_truba2"
-	"$surfaceprop" "concrete"
-	"$detail" "MAN/detail/dt_concrete1"
-	"$detailscale" "2"
-	"$detailblendfactor" ".95"
-	"$detailblendmode" "0"
-}

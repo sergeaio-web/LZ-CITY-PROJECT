@@ -1,8 +1,0 @@
-"sky"
-{
-	"$baseTexture" "skybox/sky_night009bk"
-	"$nofog" "1"
-	"$ignorez" "1"
-	"$hdrcompressedtexture" "skybox/sky_night009_hdrbk"
-	"$basetexturetransform" "center 0 0 scale 1 2 rotate 0 translate 0 0"
-}
