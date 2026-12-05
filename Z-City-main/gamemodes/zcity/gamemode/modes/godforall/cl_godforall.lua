@@ -93,8 +93,8 @@ local function CopyPlayerAppearance(source, target)
 
     target:SetColor(source:GetColor())
     target:SetMaterial(source:GetMaterial() or "")
-    target:SetPlayerColor(source:GetPlayerColor())
-    target:SetWeaponColor(source:GetWeaponColor())
+    if target.SetPlayerColor then target:SetPlayerColor(source:GetPlayerColor()) end
+    if target.SetWeaponColor then target:SetWeaponColor(source:GetWeaponColor()) end
 
     local materials = source:GetMaterials() or {}
     for i = 0, #materials - 1 do
