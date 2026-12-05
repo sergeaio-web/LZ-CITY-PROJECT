@@ -279,7 +279,7 @@ function MODE:EndRound()
     -- Do not leave the selected God stuck in spectator after this mode.
     if IsValid(god) and god:Team() == TEAM_SPECTATOR then
         god:UnSpectate()
-        god:SetTeam(0)
+        god:SetupTeam(0)
         god:Spawn()
     end
 
@@ -356,10 +356,5 @@ function MODE:PlayerDisconnected(ply)
     end
 end
 
-function MODE:CanSpawn(ply)
-    if zb.ROUND_STATE == 1 and IsGod(ply) then
-        return false
-    end
-end
 
 print("[GodForAll] Server module loaded")
