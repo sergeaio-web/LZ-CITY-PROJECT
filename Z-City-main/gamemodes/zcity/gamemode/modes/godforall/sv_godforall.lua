@@ -14,6 +14,7 @@ end
 util.AddNetworkString("gfa_reveal_start")
 util.AddNetworkString("gfa_reveal_end")
 util.AddNetworkString("gfa_round_state")
+util.AddNetworkString("gfa_final")
 
 local function IsModeActive()
     local round = CurrentRound()
@@ -272,6 +273,10 @@ function MODE:EndRound()
 
     local god = self.God
     local result = self.RoundEndReason or "round_finished"
+
+    net.Start("gfa_final")
+        net.WriteEntity(IsValid(god) and god or NULL)
+    net.Broadcast()
 
     for _, ply in player.Iterator() do
         if not IsValid(ply) then continue end
