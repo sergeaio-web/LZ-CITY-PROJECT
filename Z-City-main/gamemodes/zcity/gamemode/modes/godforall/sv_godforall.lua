@@ -315,6 +315,7 @@ end
 function MODE:EntityTakeDamage(target, damageInfo)
     if IsGod(target) and target:GetNWBool("gfa_protected", false) then
         damageInfo:SetDamage(0)
+        damageInfo:SetDamageForce(vector_origin)
         return true
     end
 end
