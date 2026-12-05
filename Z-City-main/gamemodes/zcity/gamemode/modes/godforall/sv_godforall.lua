@@ -270,6 +270,7 @@ function MODE:EndRound()
         if not IsValid(ply) then continue end
 
         ply:Freeze(false)
+        if zb and zb.GiveRole then zb.GiveRole(ply, "", color_white) end
     end
 
     -- Do not leave the selected God stuck in spectator after this mode.
