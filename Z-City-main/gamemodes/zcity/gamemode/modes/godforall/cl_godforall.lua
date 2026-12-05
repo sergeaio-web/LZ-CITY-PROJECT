@@ -10,6 +10,7 @@ local roundEndTime = 0
 local prepEndTime = 0
 local finalEffectUntil = 0
 local finalGod = NULL
+local localGod = false
 local godMusicStation
 local MUSIC_PATH = "sound/lzcity/godforall_theme.mp3"
 
@@ -62,7 +63,7 @@ surface.CreateFont("GFA_Timer", {
 
 local function IsGodLocal()
     local ply = LocalPlayer()
-    return IsValid(ply) and ply:GetNWBool("gfa_is_god", false)
+    return localGod and IsValid(ply)
 end
 
 local function RemoveReveal()
@@ -340,6 +341,7 @@ net.Receive("gfa_round_state", function()
         roundEndTime = 0
         RemoveReveal()
         StopGodMusic()
+        localGod = false
     end
 end)
 
