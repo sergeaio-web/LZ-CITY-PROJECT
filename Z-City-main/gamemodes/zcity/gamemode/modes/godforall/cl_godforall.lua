@@ -4,6 +4,7 @@ local revealFrame
 local revealModelPanel
 local revealStarted = 0
 local revealEnds = 0
+local revealModelColor = Color(255, 255, 255)
 local revealAccessories = {}
 local roundState = 0
 local roundEndTime = 0
@@ -71,7 +72,8 @@ local function RemoveReveal()
         revealFrame:Remove()
     end
 
-    for _, ent in ipairs(revealAccessories) do
+    for _, entry in ipairs(revealAccessories) do
+        local ent = istable(entry) and entry.entity or entry
         if IsValid(ent) then ent:Remove() end
     end
 
@@ -103,7 +105,8 @@ local function CopyPlayerAppearance(source, target)
     end
 
     target:SetRenderMode(RENDERMODE_TRANSCOLOR)
-    target:SetColor(Color(255, 255, 255, 0))
+    local sourceColor = source:GetColor()
+    target:SetColor(Color(sourceColor.r, sourceColor.g, sourceColor.b, 0))
 end
 
 local function BuildAccessoryModels(source, target)
@@ -300,7 +303,7 @@ local function StartReveal(endTime)
     revealModelPanel.Think = function(self)
         if not IsValid(self.Entity) then return end
         local alpha = math.Clamp((CurTime() - revealStarted - 1.2) / 4.5, 0, 1) * 255
-        self.Entity:SetColor(Color(255, 255, 255, alpha))
+        self.Entity:SetColor(Color(revealModelColor.r, revealModelColor.g, revealModelColor.b, alpha))
     end
 
     revealFrame.OnRemove = function()
