@@ -317,7 +317,12 @@ net.Receive("gfa_reveal_end", function()
     RemoveReveal()
 end)
 
-net.Receive("gfa_final", function()\n    finalGod = net.ReadEntity()\n    finalEffectUntil = CurTime() + 2.4\nend)\n\nnet.Receive("gfa_round_state", function()
+net.Receive("gfa_final", function()
+    finalGod = net.ReadEntity()
+    finalEffectUntil = CurTime() + 2.4
+end)
+
+net.Receive("gfa_round_state", function()
     roundState = net.ReadUInt(2)
     local endTime = net.ReadFloat()
 
@@ -353,7 +358,29 @@ end)
 hook.Add("HUDPaint", "GodForAll_HUD", function()
     local ply = LocalPlayer()
     if not IsValid(ply) then return end
-\n    if finalEffectUntil > CurTime() then\n        local progress = 1 - math.Clamp((finalEffectUntil - CurTime()) / 2.4, 0, 1)\n        local alpha = math.floor((1 - progress) * 235)\n        surface.SetDrawColor(225, 210, 220, alpha)\n        surface.DrawRect(0, 0, ScrW(), ScrH())\n        local cx, cy = ScrW() * 0.5, ScrH() * 0.5\n        local radius = Lerp(progress, 20, math.max(ScrW(), ScrH()) * 0.72)\n        surface.SetDrawColor(200, 142, 155, math.floor((1 - progress) * 210))\n        for i = 0, 23 do\n            local a = math.pi * 2 * i / 24\n            local x1, y1 = cx + math.cos(a) * radius * 0.15, cy + math.sin(a) * radius * 0.15\n            local x2, y2 = cx + math.cos(a) * radius, cy + math.sin(a) * radius\n            surface.DrawLine(x1, y1, x2, y2)\n        end\n        draw.SimpleText("БОЖЕСТВЕННАЯ ФОРМА РАЗРУШЕНА", "GFA_Subtitle", cx, ScrH() * 0.82, Color(245, 235, 240, math.floor((1 - progress) * 255)), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)\n        return\n    end\n\n    if GetGlobalString("gfa_mode", "") ~= "godforall" then return end\n    if IsValid(revealFrame) then return end\n\n    local now = CurTime()
+
+    if finalEffectUntil > CurTime() then
+        local progress = 1 - math.Clamp((finalEffectUntil - CurTime()) / 2.4, 0, 1)
+        local alpha = math.floor((1 - progress) * 235)
+        surface.SetDrawColor(225, 210, 220, alpha)
+        surface.DrawRect(0, 0, ScrW(), ScrH())
+        local cx, cy = ScrW() * 0.5, ScrH() * 0.5
+        local radius = Lerp(progress, 20, math.max(ScrW(), ScrH()) * 0.72)
+        surface.SetDrawColor(200, 142, 155, math.floor((1 - progress) * 210))
+        for i = 0, 23 do
+            local a = math.pi * 2 * i / 24
+            local x1, y1 = cx + math.cos(a) * radius * 0.15, cy + math.sin(a) * radius * 0.15
+            local x2, y2 = cx + math.cos(a) * radius, cy + math.sin(a) * radius
+            surface.DrawLine(x1, y1, x2, y2)
+        end
+        draw.SimpleText("БОЖЕСТВЕННАЯ ФОРМА РАЗРУШЕНА", "GFA_Subtitle", cx, ScrH() * 0.82, Color(245, 235, 240, math.floor((1 - progress) * 255)), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+        return
+    end
+
+    if GetGlobalString("gfa_mode", "") ~= "godforall" then return end
+    if IsValid(revealFrame) then return end
+
+    local now = CurTime()
     local remaining = 0
     local title = ""
 
@@ -380,6 +407,9 @@ hook.Add("OnScreenSizeChanged", "GodForAll_ResizeReveal", function()
     end
 end)
 
-hook.Add("ShutDown", "GodForAll_Cleanup", function()\n    RemoveReveal()\n    StopGodMusic()\nend)
+hook.Add("ShutDown", "GodForAll_Cleanup", function()
+    RemoveReveal()
+    StopGodMusic()
+end)
 
 print("[GodForAll] Client module loaded")
