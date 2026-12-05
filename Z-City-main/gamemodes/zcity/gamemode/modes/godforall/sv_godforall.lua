@@ -77,9 +77,6 @@ end
 
 local function GiveSinnerLoadout(ply)
     StripAndGive(ply, MODE.SINNER_WEAPONS)
-    if IsValid(ply) then
-        self.Sinners[ply] = true
-    end
 end
 
 local function GiveGodLoadout(ply)
@@ -98,7 +95,6 @@ local function GiveGodLoadout(ply)
             end
         end
 
-        ply:SetNWBool("gfa_protected", true)
     end)
 end
 
@@ -133,9 +129,6 @@ function MODE:Intermission()
         if not IsValid(ply) then continue end
 
         ply:SetupTeam(0)
-        ply:SetNWBool("gfa_is_god", false)
-        ply:SetNWBool("gfa_protected", false)
-        ply:SetNWString("gfa_role", MODE.SINNER_ROLE)
 
         if ply == self.God then
             ply:SetTeam(TEAM_SPECTATOR)
@@ -149,8 +142,9 @@ function MODE:Intermission()
                 net.WriteFloat(self.PrepEndTime)
             net.Send(ply)
         else
+            self.Sinners[ply] = true
             if ply:Team() == TEAM_SPECTATOR then
-                ply:SetTeam(0)
+                ply:SetupTeam(0)
                 ply:UnSpectate()
             end
 
