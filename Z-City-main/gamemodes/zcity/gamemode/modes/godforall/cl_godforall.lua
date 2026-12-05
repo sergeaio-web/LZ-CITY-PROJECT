@@ -122,18 +122,21 @@ local function BuildAccessoryModels(source, target)
 
     for _, id in ipairs(accessories) do
         local data = hg.Accessories[id]
-        if not istable(data) or not isstring(data.model or data.femmodel) then continue end
+        if not istable(data) then continue end
+        local accessoryModel = (isFemale and data.femmodel) or data.model
+        if not isstring(accessoryModel) then continue end
 
         local offsets = data[isFemale and "fempos" or "malepos"]
         if not istable(offsets) or not isvector(offsets[1]) or not isangle(offsets[2]) then continue end
-        if not util.IsValidModel(data.model) then continue end
+        if not util.IsValidModel(accessoryModel) then continue end
 
-        local accessory = ClientsideModel((isFemale and data.femmodel) or data.model, RENDERGROUP_OPAQUE)
+        local accessory = ClientsideModel(accessoryModel, RENDERGROUP_OPAQUE)
         if not IsValid(accessory) then continue end
 
         accessory:SetNoDraw(true)
         accessory:SetModelScale(tonumber(offsets[3]) or 1)
-        accessory:SetSkin(tonumber(data.skin) or 0)
+        local accessorySkin = isfunction(data.skin) and data.skin(source) or data.skin
+        accessory:SetSkin(tonumber(accessorySkin) or 0)
         if data.bodygroups then
             accessory:SetBodyGroups(data.bodygroups)
         end
