@@ -95,13 +95,13 @@ local function BuildAccessoryModels(source, target)
 
     for _, id in ipairs(accessories) do
         local data = hg.Accessories[id]
-        if not istable(data) or not isstring(data.model) then continue end
+        if not istable(data) or not isstring(data.model or data.femmodel) then continue end
 
         local offsets = data[isFemale and "fempos" or "malepos"]
         if not istable(offsets) or not isvector(offsets[1]) or not isangle(offsets[2]) then continue end
         if not util.IsValidModel(data.model) then continue end
 
-        local accessory = ClientsideModel(data.model, RENDERGROUP_OPAQUE)
+        local accessory = ClientsideModel((isFemale and data.femmodel) or data.model, RENDERGROUP_OPAQUE)
         if not IsValid(accessory) then continue end
 
         accessory:SetNoDraw(true)
