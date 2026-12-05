@@ -22,7 +22,8 @@ local function IsModeActive()
 end
 
 local function IsGod(ply)
-    return IsValid(ply) and ply:IsPlayer() and ply:GetNWBool("gfa_is_god", false)
+    local round = CurrentRound()
+    return IsValid(ply) and ply:IsPlayer() and round and round.God == ply
 end
 
 local function GetParticipants()
@@ -40,7 +41,6 @@ end
 local function SetRole(ply, role, color)
     if not IsValid(ply) then return end
 
-    ply:SetNWString("gfa_role", role)
     if zb and zb.GiveRole then
         zb.GiveRole(ply, role, color)
     end
@@ -78,8 +78,7 @@ end
 local function GiveSinnerLoadout(ply)
     StripAndGive(ply, MODE.SINNER_WEAPONS)
     if IsValid(ply) then
-        ply:SetNWBool("gfa_is_god", false)
-        ply:SetNWString("gfa_role", MODE.SINNER_ROLE)
+        self.Sinners[ply] = true
     end
 end
 
@@ -116,6 +115,7 @@ function MODE:Intermission()
     timer.Remove(AMMO_TIMER)
 
     self.God = nil
+    self.Sinners = {}
     self.RoundStartTime = nil
     self.RoundEndReason = nil
     self.PrepEndTime = CurTime() + self.start_time
@@ -138,9 +138,6 @@ function MODE:Intermission()
         ply:SetNWString("gfa_role", MODE.SINNER_ROLE)
 
         if ply == self.God then
-            ply:SetNWBool("gfa_is_god", true)
-            ply:SetNWBool("gfa_protected", true)
-            ply:SetNWString("gfa_role", MODE.GOD_ROLE)
             ply:SetTeam(TEAM_SPECTATOR)
             ply:StripWeapons()
             ply:StripAmmo()
@@ -185,14 +182,13 @@ function MODE:RoundStart()
 
     -- Release God from observer mode only after the 10-second escape phase.
     god:UnSpectate()
-    god:SetTeam(0)
+    god:SetupTeam(0)
     god:Freeze(false)
     god:Spawn()
 
     timer.Simple(0.15, function()
         if not IsValid(god) or not god:Alive() then return end
         GiveGodLoadout(god)
-        god:SetNWBool("gfa_protected", true)
     end)
 
     self.RoundStartTime = CurTime()
@@ -245,10 +241,8 @@ function MODE:ShouldRoundEnd()
     end
 
     local aliveSinners = 0
-    for _, ply in player.Iterator() do
-        if not IsValid(ply) or ply == self.God then continue end
-        if ply:GetNWString("gfa_role", "") ~= MODE.SINNER_ROLE then continue end
-        if ply:Alive() and ply:Team() ~= TEAM_SPECTATOR then
+    for ply in pairs(self.Sinners or {}) do
+        if IsValid(ply) and ply:Alive() and ply:Team() ~= TEAM_SPECTATOR then
             aliveSinners = aliveSinners + 1
         end
     end
@@ -281,9 +275,6 @@ function MODE:EndRound()
     for _, ply in player.Iterator() do
         if not IsValid(ply) then continue end
 
-        ply:SetNWBool("gfa_is_god", false)
-        ply:SetNWBool("gfa_protected", false)
-        ply:SetNWString("gfa_role", "")
         ply:Freeze(false)
     end
 
@@ -303,6 +294,7 @@ function MODE:EndRound()
     SendRoundState(0, 0)
 
     self.God = nil
+    self.Sinners = nil
     self.RoundStartTime = nil
     self.RoundEndTime = nil
     self.PrepEndTime = nil
@@ -313,7 +305,7 @@ end
 
 -- Server-authoritative immunity. Returning true blocks damage before it is applied.
 function MODE:EntityTakeDamage(target, damageInfo)
-    if IsGod(target) and target:GetNWBool("gfa_protected", false) then
+    if IsGod(target) then
         damageInfo:SetDamage(0)
         damageInfo:SetDamageForce(vector_origin)
         return true
@@ -321,7 +313,7 @@ function MODE:EntityTakeDamage(target, damageInfo)
 end
 
 function MODE:PlayerShouldTakeDamage(victim)
-    if IsGod(victim) and victim:GetNWBool("gfa_protected", false) then
+    if IsGod(victim) then
         return false
     end
 end
