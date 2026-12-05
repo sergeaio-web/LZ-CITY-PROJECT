@@ -8,6 +8,30 @@ local revealAccessories = {}
 local roundState = 0
 local roundEndTime = 0
 local prepEndTime = 0
+local godMusicStation
+local MUSIC_PATH = "sound/lzcity/godforall_theme.mp3"
+
+local function StopGodMusic()
+    if IsValid(godMusicStation) then
+        godMusicStation:Stop()
+        godMusicStation = nil
+    end
+end
+
+local function StartGodMusic()
+    StopGodMusic()
+    sound.PlayFile(MUSIC_PATH, "noblock noplay", function(station, errID, err)
+        if not IsValid(station) then
+            print("[GodForAll] Music load failed: " .. tostring(errID) .. " / " .. tostring(err))
+            return
+        end
+
+        godMusicStation = station
+        station:EnableLooping(true)
+        station:SetVolume(0)
+        station:Play()
+    end)
+end
 
 local DARK = Color(8, 7, 10, 255)
 local PINK = Color(200, 142, 155, 255)
@@ -357,6 +381,6 @@ hook.Add("OnScreenSizeChanged", "GodForAll_ResizeReveal", function()
     end
 end)
 
-hook.Add("ShutDown", "GodForAll_Cleanup", RemoveReveal)
+hook.Add("ShutDown", "GodForAll_Cleanup", function()\n    RemoveReveal()\n    StopGodMusic()\nend)
 
 print("[GodForAll] Client module loaded")
