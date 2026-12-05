@@ -336,6 +336,7 @@ net.Receive("gfa_round_state", function()
         prepEndTime = 0
         roundEndTime = 0
         RemoveReveal()
+        StopGodMusic()
     end
 end)
 
