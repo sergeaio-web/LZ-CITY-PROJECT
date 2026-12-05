@@ -315,9 +315,9 @@ end
 
 net.Receive("gfa_reveal_start", function()
     local endTime = net.ReadFloat()
-    if IsGodLocal() then
-        StartReveal(endTime)
-    end
+    -- The server sends this message only to the selected God.
+    localGod = true
+    StartReveal(endTime)
 end)
 
 net.Receive("gfa_reveal_end", function()
