@@ -264,6 +264,9 @@ local function StartReveal(endTime)
     if IsValid(entity) then
         CopyPlayerAppearance(ply, entity)
         entity:SetAngles(Angle(0, 180, 0))
+        local idleSequence = entity:LookupSequence("idle_all_01")
+        if idleSequence < 0 then idleSequence = entity:LookupSequence("idle_subtle") end
+        if idleSequence >= 0 then entity:ResetSequence(idleSequence) end
 
         local head = entity:LookupBone("ValveBiped.Bip01_Head1")
         if head then entity:ManipulateBoneAngles(head, Angle(17, 0, 0)) end
