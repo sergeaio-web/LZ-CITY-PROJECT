@@ -5,6 +5,12 @@ local PREP_TIMER = "GodForAll_Preparation"
 local GOD_TIMER = "GodForAll_Round"
 local AMMO_TIMER = "GodForAll_InfiniteAmmo"
 
+if isstring(MODE.MusicPath) and file.Exists(MODE.MusicPath, "GAME") then
+    resource.AddFile(MODE.MusicPath)
+else
+    print("[GodForAll] Music asset missing: " .. tostring(MODE.MusicPath) .. " (add the supplied track at this path)")
+end
+
 util.AddNetworkString("gfa_reveal_start")
 util.AddNetworkString("gfa_reveal_end")
 util.AddNetworkString("gfa_round_state")
